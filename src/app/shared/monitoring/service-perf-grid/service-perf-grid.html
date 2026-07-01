@@ -1,0 +1,101 @@
+@if (services().length === 0) {
+  <div class="bg-white border border-slate-200 rounded-2xl p-6 text-center shadow-sm">
+    <svg class="w-8 h-8 text-slate-200 mx-auto mb-3" fill="currentColor" viewBox="0 0 20 20">
+      <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm3 5a1 1 0 000 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+    </svg>
+    <p class="text-sm text-slate-400">No hay microservicios registrados</p>
+  </div>
+} @else {
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+    @for (svc of services(); track svc.serviceKey) {
+      <div
+        class="bg-white border border-slate-200 rounded-xl p-4 hover:shadow-md hover:border-slate-300 transition-all cursor-pointer flex flex-col gap-3 min-h-[200px]"
+        (click)="serviceSelected.emit(svc)"
+      >
+        <!-- Header -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5 text-slate-500" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm3 5a1 1 0 000 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0 overflow-hidden">
+            <p class="text-sm font-semibold text-slate-800 truncate leading-tight">{{ svc.serviceName }}</p>
+            <p class="text-[10px] text-slate-400 truncate">{{ svc.serviceKey }}</p>
+          </div>
+          <div class="shrink-0 flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-50">
+            <span class="w-1.5 h-1.5 rounded-full" [class]="statusDot(svc)"></span>
+            <span class="text-[9px] font-bold text-slate-600">{{ statusLabel(svc) }}</span>
+          </div>
+        </div>
+
+        <!-- Metrics row -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <div class="bg-slate-50 rounded-lg px-1.5 py-1.5 text-center overflow-hidden">
+            <p class="text-[12px] font-bold tabular-nums truncate text-slate-800">{{ safeFixed(svc.rps) }}</p>
+            <p class="text-[8px] text-slate-400 uppercase tracking-wide mt-0.5 truncate">req/s</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg px-1.5 py-1.5 text-center overflow-hidden">
+            <p class="text-[12px] font-bold tabular-nums truncate text-slate-800">{{ formatMs(svc.avgLatencyMs) }}</p>
+            <p class="text-[8px] text-slate-400 uppercase tracking-wide mt-0.5 truncate">latencia</p>
+          </div>
+          <div class="bg-slate-50 rounded-lg px-1.5 py-1.5 text-center overflow-hidden">
+            <p
+              class="text-[12px] font-bold tabular-nums truncate"
+              [class.text-rose-600]="svc.errorRatePct > 1"
+              [class.text-slate-800]="svc.errorRatePct <= 1"
+            >{{ safeFixed(svc.errorRatePct) }}%</p>
+            <p class="text-[8px] text-slate-400 uppercase tracking-wide mt-0.5 truncate">errores</p>
+          </div>
+        </div>
+
+        <!-- CPU bar if available -->
+        @if (svc.cpuPercent != null && svc.isReachable !== false) {
+          <div class="space-y-1.5">
+            <div>
+              <div class="flex justify-between items-center text-[9px] text-slate-400 mb-0.5">
+                <span>CPU</span>
+                <span class="tabular-nums">{{ safeFixed(svc.cpuPercent) }}%</span>
+              </div>
+              <div class="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                <div
+                  class="h-full rounded-full transition-all duration-1000"
+                  [class]="cpuColor(svc.cpuPercent)"
+                  [style.width]="cpuWidth(svc.cpuPercent)"
+                ></div>
+              </div>
+            </div>
+            @if (svc.rssMemoryMb != null) {
+              <div>
+                <div class="flex justify-between items-center text-[9px] text-slate-400 mb-0.5">
+                  <span>RAM</span>
+                  <span class="tabular-nums">{{ safeFixed(svc.rssMemoryMb, 0) }} MB</span>
+                </div>
+                <div class="h-1 w-full bg-slate-100 rounded-full overflow-hidden">
+                  <div
+                    class="h-full rounded-full bg-violet-500 transition-all duration-1000"
+                    [style.width]="ramWidth(svc.rssMemoryMb)"
+                  ></div>
+                </div>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="h-7"></div>
+        }
+
+        <!-- Footer -->
+        <div class="pt-2 border-t border-slate-100 grid grid-cols-2 gap-x-2 mt-auto">
+          <div class="min-w-0 overflow-hidden">
+            <p class="text-[9px] text-slate-400 uppercase tracking-wide truncate">Consumos</p>
+            <p class="text-xs font-semibold text-slate-700 tabular-nums truncate">{{ svc.totalRequests.toLocaleString('es-CO') }}</p>
+          </div>
+          <div class="min-w-0 overflow-hidden text-right">
+            <p class="text-[9px] text-slate-400 uppercase tracking-wide truncate">Errores</p>
+            <p class="text-xs font-semibold text-slate-700 tabular-nums truncate">{{ svc.totalErrors }}</p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

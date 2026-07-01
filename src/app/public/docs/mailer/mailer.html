@@ -1,0 +1,128 @@
+<div class="space-y-8">
+
+  <!-- Header -->
+  <div class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+    <div class="flex items-center gap-3 mb-4">
+      <h1 class="text-3xl font-bold text-gray-900">Servicio de Mensajería</h1>
+      <span class="px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary">10 endpoints</span>
+    </div>
+    <p class="text-gray-600 text-lg">
+      Sistema de mensajería multi-canal: email, SMS, WhatsApp, llamadas de voz y códigos de verificación.
+      Todos los canales comparten la misma interfaz — body directo, respuesta uniforme.
+    </p>
+  </div>
+
+  <!-- Email Section -->
+  <div class="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+    <button
+      (click)="emailOpen.set(!emailOpen())"
+      class="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+      <div class="flex items-center gap-3">
+        <h2 class="text-lg font-bold text-gray-900">Email</h2>
+        <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">2 endpoints</span>
+      </div>
+      <svg class="w-5 h-5 text-gray-400 transition-transform"
+           [class.rotate-180]="emailOpen()"
+           fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </button>
+    @if (emailOpen()) {
+      <div class="border-t border-gray-200 p-6 space-y-3">
+        @for (ep of emailEndpoints; track ep.path) {
+          <app-endpoint-card [endpoint]="ep" [baseUrl]="gatewayUrl" service="mailer" />
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Códigos de Verificación Section -->
+  <div class="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+    <button
+      (click)="codeOpen.set(!codeOpen())"
+      class="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+      <div class="flex items-center gap-3">
+        <h2 class="text-lg font-bold text-gray-900">Códigos de Verificación</h2>
+        <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">2 endpoints</span>
+      </div>
+      <svg class="w-5 h-5 text-gray-400 transition-transform"
+           [class.rotate-180]="codeOpen()"
+           fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </button>
+    @if (codeOpen()) {
+      <div class="border-t border-gray-200 p-6 space-y-3">
+        @for (ep of codeEndpoints; track ep.path) {
+          <app-endpoint-card [endpoint]="ep" [baseUrl]="gatewayUrl" service="mailer" />
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Teléfono y Mensajería Section -->
+  <div class="rounded-xl border border-gray-200 bg-white shadow-sm overflow-hidden">
+    <button
+      (click)="phoneOpen.set(!phoneOpen())"
+      class="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 transition-colors">
+      <div class="flex items-center gap-3">
+        <h2 class="text-lg font-bold text-gray-900">Teléfono y Mensajería</h2>
+        <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700">6 endpoints</span>
+      </div>
+      <svg class="w-5 h-5 text-gray-400 transition-transform"
+           [class.rotate-180]="phoneOpen()"
+           fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </button>
+    @if (phoneOpen()) {
+      <div class="border-t border-gray-200 p-6 space-y-3">
+        @for (ep of phoneEndpoints; track ep.path) {
+          <app-endpoint-card [endpoint]="ep" [baseUrl]="gatewayUrl" service="mailer" />
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Error Reference -->
+  <div class="rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Referencia de Errores</h2>
+    <div class="overflow-hidden rounded-lg border border-gray-200">
+      <table class="w-full text-left text-sm">
+        <thead>
+          <tr class="bg-gray-50 border-b border-gray-200">
+            <th class="px-6 py-4 font-semibold text-gray-900">Código</th>
+            <th class="px-6 py-4 font-semibold text-gray-900">Significado</th>
+            <th class="px-6 py-4 font-semibold text-gray-900">Solución</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-200">
+          @for (row of errors; track row.code) {
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 font-mono font-semibold text-primary">{{ row.code }}</td>
+              <td class="px-6 py-4 text-gray-700">{{ row.meaning }}</td>
+              <td class="px-6 py-4 text-gray-600">{{ row.action }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Rate Limits -->
+  <div class="rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
+    <h2 class="text-2xl font-bold text-gray-900 mb-6">Límites de Tasa</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      @for (row of rateLimits; track row.service) {
+        <div class="p-6 rounded-lg border border-gray-200 bg-gradient-to-br from-gray-50 to-white">
+          <p class="text-sm font-semibold text-gray-600 mb-2">{{ row.service }}</p>
+          <div class="flex items-baseline gap-2">
+            <span class="text-3xl font-bold text-primary">{{ row.limit }}</span>
+            <span class="text-sm text-gray-500">{{ row.unit }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+</div>

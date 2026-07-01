@@ -1,0 +1,243 @@
+<div class="space-y-8">
+  <div>
+    <h1 class="text-3xl font-bold text-slate-900">Mis Servicios</h1>
+    <p class="text-slate-500 mt-2">Gestiona tus suscripciones, límites y alarmas de consumo</p>
+  </div>
+
+  @if (error()) {
+    <div class="p-4 bg-red-50 border border-red-200 rounded-xl text-red-700 text-sm">
+      {{ error() }}
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="flex items-center justify-center min-h-60">
+      <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-primary/80"></div>
+    </div>
+  } @else {
+    <!-- Subscribed services -->
+    <section>
+      <h2 class="text-lg font-semibold text-slate-800 mb-4">Servicios suscritos</h2>
+      @if (userServices().length === 0) {
+        <div class="text-center py-12 bg-white rounded-2xl border border-slate-200">
+          <p class="text-slate-500">No tienes servicios activos aún.</p>
+        </div>
+      } @else {
+        <div class="space-y-4">
+          @for (svc of userServices(); track svc.id) {
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+              <div class="flex flex-col md:flex-row md:items-center gap-4">
+                <!-- Service info -->
+                <div class="flex-1">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="font-semibold text-slate-900">{{ serviceInfo()[svc.serviceId]?.name ?? 'Servicio ' + svc.serviceId }}</span>
+                    @if (svc.statusId === STATUS_ACTIVE) {
+                      <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">Activo</span>
+                    } @else {
+                      <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-500">Inactivo</span>
+                    }
+                  </div>
+                  <p class="text-sm text-slate-500">{{ serviceInfo()[svc.serviceId]?.description ?? '' }}</p>
+                </div>
+
+                <!-- Service limit -->
+                <div class="flex flex-col gap-1 min-w-[140px]">
+                  <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Límite diario</label>
+                  <input
+                    type="text"
+                    [value]="getServiceLimitDisplay(svc)"
+                    (input)="onServiceLimitInput(svc, $any($event.target).value)"
+                    (blur)="onServiceLimitBlur(svc)"
+                    placeholder="Sin límite"
+                    class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                  />
+                </div>
+
+                <!-- Alarm -->
+                <div class="flex flex-col gap-1 min-w-[140px]">
+                  <label class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Límite alarma</label>
+                  <input
+                    type="text"
+                    [value]="getAlarmLimitDisplay(svc)"
+                    (input)="onAlarmLimitInput(svc, $any($event.target).value)"
+                    (blur)="onAlarmLimitBlur(svc)"
+                    placeholder="Sin alarma"
+                    class="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+                  />
+                </div>
+
+                <!-- Alarm toggle -->
+                <div class="flex items-end gap-3">
+                  <button
+                    (click)="toggleAlarm(svc)"
+                    class="px-3 py-2 rounded-lg text-xs font-semibold border transition-colors"
+                    [class.bg-amber-50]="svc.alarmEnabled"
+                    [class.border-amber-200]="svc.alarmEnabled"
+                    [class.text-amber-700]="svc.alarmEnabled"
+                    [class.bg-slate-50]="!svc.alarmEnabled"
+                    [class.border-slate-200]="!svc.alarmEnabled"
+                    [class.text-slate-500]="!svc.alarmEnabled"
+                  >
+                    {{ svc.alarmEnabled ? 'Alarma ON' : 'Alarma OFF' }}
+                  </button>
+                  <button
+                    (click)="deleteService(svc.id)"
+                    class="px-3 py-2 rounded-lg text-xs font-semibold border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 transition-colors"
+                  >
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <!-- Available services -->
+    @if (availableServices.length > 0) {
+      <section>
+        <h2 class="text-lg font-semibold text-slate-800 mb-4">Servicios disponibles</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          @for (entry of availableServices; track entry[0]) {
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col gap-3">
+              <div>
+                <p class="font-semibold text-slate-900">{{ entry[1].name }}</p>
+                <p class="text-sm text-slate-500 mt-1">{{ entry[1].description }}</p>
+                @if (entry[1].price != null) {
+                  <p class="text-xs text-primary font-semibold mt-2">${{ entry[1].price!.toFixed(5) }} / petición</p>
+                }
+              </div>
+              <button
+                (click)="subscribeToService(+entry[0])"
+                [disabled]="subscribing() === +entry[0]"
+                class="mt-auto w-full px-4 py-2 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary/90 transition-colors disabled:opacity-50"
+              >
+                @if (subscribing() === +entry[0]) {
+                  Suscribiendo...
+                } @else {
+                  Suscribirse
+                }
+              </button>
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Consumption history -->
+    <section>
+      <h2 class="text-lg font-semibold text-slate-800 mb-4">Historial de consumo</h2>
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+        <!-- Filters -->
+        <div class="flex flex-wrap gap-3 mb-5">
+          <select
+            [(ngModel)]="historyServiceId"
+            class="px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary"
+          >
+            <option value="">Todos los servicios</option>
+            @for (svc of userServices(); track svc.id) {
+              <option [value]="svc.serviceId">{{ serviceInfo()[svc.serviceId]?.name ?? 'Servicio ' + svc.serviceId }}</option>
+            }
+          </select>
+          <input type="date" [(ngModel)]="historyFrom" class="px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary" />
+          <input type="date" [(ngModel)]="historyTo" class="px-3 py-2 border border-slate-200 rounded-lg text-sm outline-none focus:ring-2 focus:ring-primary" />
+          <button (click)="applyHistoryFilters()" class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:bg-primary/90 transition-colors">
+            Filtrar
+          </button>
+          <button (click)="clearHistoryFilters()" class="px-4 py-2 border border-slate-200 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors">
+            Limpiar
+          </button>
+        </div>
+
+        @if (historyLoading()) {
+          <div class="flex items-center justify-center py-10">
+            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary/80"></div>
+          </div>
+        } @else if (historyError()) {
+          <p class="text-sm text-red-600">{{ historyError() }}</p>
+        } @else if (!history() || history()!.items.length === 0) {
+          <p class="text-center text-slate-500 py-8 text-sm">No hay registros de consumo para los filtros seleccionados.</p>
+        } @else {
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="border-b border-slate-100">
+                  <th class="text-left py-3 px-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Servicio</th>
+                  <th class="text-left py-3 px-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Fecha</th>
+                  <th class="text-left py-3 px-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Hora</th>
+                  <th class="text-left py-3 px-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Método</th>
+                  <th class="text-right py-3 px-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Precio</th>
+                  <th class="text-center py-3 px-2 text-xs font-semibold text-slate-500 uppercase tracking-wide">Respuesta</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of history()!.items; track item.id) {
+                  <tr class="border-b border-slate-50 hover:bg-slate-50/50 transition-colors">
+                    <td class="py-3 px-2 text-slate-700">{{ item.serviceName }}</td>
+                    <td class="py-3 px-2 text-slate-500">{{ formatDate(item.createdAt) }}</td>
+                    <td class="py-3 px-2 text-slate-500">{{ formatTime(item.createdAt) }}</td>
+                    <td class="py-3 px-2 text-slate-500 font-mono text-xs">{{ item.method ?? '—' }}</td>
+                    <td class="py-3 px-2 text-right font-mono text-slate-800">{{ formatPrice(item.price) }}</td>
+                    <td class="py-3 px-2 text-center">
+                      @if (item.response) {
+                        <button
+                          (click)="viewingResponse.set(item.response)"
+                          class="px-2 py-1 text-xs font-semibold text-primary border border-primary/30 rounded hover:bg-primary/5 transition-colors"
+                        >
+                          Ver
+                        </button>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="flex items-center justify-between mt-4 pt-4 border-t border-slate-100">
+            <p class="text-xs text-slate-500">
+              Página {{ historyPage() }} de {{ history()!.totalPages }} · {{ history()!.totalCount }} registros
+            </p>
+            <div class="flex gap-2">
+              <button
+                (click)="historyPrev()"
+                [disabled]="historyPage() <= 1"
+                class="px-3 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              >
+                ← Anterior
+              </button>
+              <button
+                (click)="historyNext()"
+                [disabled]="historyPage() >= history()!.totalPages"
+                class="px-3 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              >
+                Siguiente →
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>
+
+<!-- Response detail modal -->
+@if (viewingResponse()) {
+  <div class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" (click)="viewingResponse.set(null)">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[80vh] flex flex-col" (click)="$event.stopPropagation()">
+      <div class="flex items-center justify-between p-5 border-b border-slate-100">
+        <h3 class="font-semibold text-slate-900">Detalle de respuesta</h3>
+        <button (click)="viewingResponse.set(null)" class="text-slate-400 hover:text-slate-600 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="overflow-auto p-5 flex-1">
+        <pre class="text-xs text-slate-700 bg-slate-50 rounded-xl p-4 whitespace-pre-wrap break-all">{{ tryFormatResponse(viewingResponse()!) }}</pre>
+      </div>
+    </div>
+  </div>
+}

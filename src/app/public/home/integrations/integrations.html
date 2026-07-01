@@ -1,0 +1,37 @@
+<section id="integrations" class="py-16 md:py-24 bg-gray-50">
+  <div class="container mx-auto px-6">
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        Integración por <span class="text-primary">lenguaje</span>
+      </h2>
+      <p class="text-xl text-gray-600">
+        Conectate a nuestras APIs desde cualquier stack vía HTTP/JSON.
+        Documentación clara, endpoints consistentes y ejemplos listos para usar.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-8">
+      @for (item of integrations; track item.badge) {
+        <div class="bg-white rounded-2xl p-8 border border-gray-200 hover:border-primary transition-all duration-300 flex flex-col items-center justify-center group hover:shadow-lg">
+          <div class="w-16 h-16 rounded-xl bg-gray-100 flex items-center justify-center mb-4 group-hover:bg-primary/5 transition-colors">
+            <span class="text-xl font-bold {{ item.color }}">{{ item.badge }}</span>
+          </div>
+          <div class="text-lg font-semibold text-gray-900">{{ item.name }}</div>
+          <div class="text-xs text-gray-500 mt-1">API REST (HTTP/JSON)</div>
+        </div>
+      }
+    </div>
+
+    <div class="mt-16 text-center">
+      <div class="inline-flex items-center px-6 py-3 bg-white rounded-xl border border-gray-200">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-primary mr-2" viewBox="0 0 20 20" fill="currentColor">
+          <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd"/>
+        </svg>
+        <span class="text-gray-700">
+          ¿Tu stack no está en la lista?
+          <a routerLink="/contact" class="text-primary font-semibold hover:text-primary-dark">Solicitá soporte de integración</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

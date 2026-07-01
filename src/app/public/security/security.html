@@ -1,0 +1,228 @@
+<main class="min-h-screen bg-gray-50 py-14">
+  <div class="container mx-auto px-6">
+    <div class="max-w-4xl mx-auto">
+      <!-- Header -->
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4 tracking-tight">
+          Seguridad
+        </h1>
+        <p class="text-gray-500 text-lg">
+          Última actualización: Mayo 2026
+        </p>
+        <p class="text-gray-600 text-sm mt-4 max-w-2xl mx-auto">
+          Estándares de seguridad de <strong>ExCleServices</strong>, operados por <strong>ExCle</strong>
+          bajo la legislación venezolana y buenas prácticas internacionales.
+        </p>
+      </div>
+
+      <div class="space-y-8">
+        <!-- 1. Cifrado de Datos -->
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Cifrado de Datos</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>
+              La protección de tus datos es nuestra prioridad. ExCle, a través de ExCleServices, implementa
+              cifrado en todas las capas de la infraestructura para garantizar la
+              confidencialidad e integridad de tu información:
+            </p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>
+                <strong>Cifrado en tránsito:</strong> todas las comunicaciones entre tu
+                navegador y nuestros servidores se protegen mediante TLS 1.3, el estándar
+                más reciente y seguro para el cifrado de tráfico web. No aceptamos
+                conexiones con versiones anteriores de TLS ni algoritmos obsoletos.
+              </li>
+              <li>
+                <strong>Cifrado en reposo:</strong> los datos almacenados en nuestras bases
+                de datos y sistemas de archivos se cifran utilizando AES-256, el estándar de
+                cifrado simétrico más robusto disponible comercialmente.
+              </li>
+              <li>
+                <strong>Cifrado de respaldos:</strong> todas las copias de seguridad se
+                cifran antes de ser almacenadas, garantizando que tus datos permanezcan
+                protegidos incluso en entornos de recuperación ante desastres.
+              </li>
+              <li>
+                <strong>Gestión de claves:</strong> utilizamos servicios de gestión de claves
+                (KMS) con rotación automática para asegurar que las claves de cifrado nunca
+                queden expuestas y se renueven periódicamente.
+              </li>
+            </ul>
+          </div>
+        </app-card>
+
+        <!-- 2. Autenticación y Control de Acceso -->
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Autenticación y Control de Acceso</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>
+              Implementamos múltiples capas de verificación de identidad para garantizar que
+              solo las personas autorizadas accedan a los sistemas y datos:
+            </p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>
+                <strong>Autenticación multifactor (MFA):</strong> requerimos MFA para todos
+                los accesos administrativos a la infraestructura. Soportamos autenticación
+                mediante llaves de seguridad hardware (FIDO2/WebAuthn), aplicaciones de
+                autenticación (TOTP) y notificaciones push seguras.
+              </li>
+              <li>
+                <strong>Control de acceso basado en roles (RBAC):</strong> cada miembro del
+                equipo recibe únicamente los permisos necesarios para realizar sus funciones.
+                Los accesos se revisan trimestralmente.
+              </li>
+              <li>
+                <strong>Principio de mínimo privilegio:</strong> ningún empleado tiene acceso
+                a datos de producción por defecto. Los accesos elevados requieren aprobación
+                explícita, tienen duración limitada y son auditados.
+              </li>
+              <li>
+                <strong>Single Sign-On (SSO):</strong> la autenticación de usuarios utiliza
+                protocolos estándar OAuth 2.0 y OpenID Connect, con opciones de proveedores
+                externos (Google, GitHub, Apple) que implementan sus propias medidas de
+                seguridad.
+              </li>
+            </ul>
+          </div>
+        </app-card>
+
+        <!-- 3. Monitoreo y Detección de Amenazas -->
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">3. Monitoreo y Detección de Amenazas</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>
+              Nuestra infraestructura está protegida por sistemas de monitoreo continuo que
+              detectan y responden a amenazas en tiempo real:
+            </p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>
+                <strong>Monitoreo 24/7:</strong> todos los componentes de la plataforma son
+                monitoreados las 24 horas del día, los 7 días de la semana, con alertas
+                automáticas ante cualquier anomalía.
+              </li>
+              <li>
+                <strong>Detección de intrusiones (IDS):</strong> sistemas de detección de
+                intrusiones analizan el tráfico de red para identificar patrones sospechosos,
+                intentos de acceso no autorizados y comportamientos anómalos.
+              </li>
+              <li>
+                <strong>Análisis de logs:</strong> todos los eventos de seguridad, accesos
+                administrativos y cambios de configuración son registrados y analizados
+                mediante herramientas SIEM (Security Information and Event Management).
+              </li>
+              <li>
+                <strong>Protección DDoS:</strong> nuestra infraestructura cuenta con
+                mitigación automática contra ataques de denegación de servicio distribuido
+                (DDoS) en capa 3, 4 y 7.
+              </li>
+            </ul>
+          </div>
+        </app-card>
+
+        <!-- 4. Infraestructura y Certificaciones -->
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">4. Infraestructura y Certificaciones</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>
+              ExCleServices opera sobre infraestructura en la nube de proveedores líderes
+              que cumplen con los más altos estándares de seguridad y disponibilidad:
+            </p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>
+                <strong>Infraestructura certificada:</strong> nuestros proveedores de nube
+                cuentan con certificaciones ISO 27001, SOC 1/2/3, PCI DSS Level 1 y
+                FedRAMP, entre otras.
+              </li>
+              <li>
+                <strong>Aislamiento de entornos:</strong> los entornos de desarrollo, pruebas
+                y producción están estrictamente separados. Los datos de producción nunca se
+                utilizan en entornos de desarrollo o prueba.
+              </li>
+              <li>
+                <strong>Alta disponibilidad:</strong> nuestra arquitectura está diseñada con
+                redundancia en múltiples zonas de disponibilidad, garantizando continuidad
+                del servicio ante fallos de infraestructura.
+              </li>
+              <li>
+                <strong>Pruebas de penetración:</strong> realizamos pruebas de penetración
+                externas trimestrales con firmas independientes de seguridad. Las
+                vulnerabilidades identificadas se corrigen según su nivel de criticidad.
+              </li>
+            </ul>
+          </div>
+        </app-card>
+
+        <!-- 5. Respuesta a Incidentes y Divulgación Responsable -->
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">5. Respuesta a Incidentes y Divulgación Responsable</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>
+              Mantenemos un plan documentado de respuesta a incidentes que define los
+              procedimientos a seguir ante cualquier evento de seguridad:
+            </p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>
+                <strong>Detección y clasificación:</strong> cada incidente es clasificado
+                según su severidad y alcance, activando el nivel de respuesta
+                correspondiente.
+              </li>
+              <li>
+                <strong>Contención y erradicación:</strong> el equipo de respuesta aísla los
+                sistemas afectados y elimina la causa raíz del incidente.
+              </li>
+              <li>
+                <strong>Notificación a usuarios:</strong> si un incidente afecta tus datos
+                personales, te notificaremos sin demora indebida, detallando la naturaleza
+                del incidente, las medidas adoptadas y las recomendaciones para protegerte.
+              </li>
+              <li>
+                <strong>Análisis post-incidente:</strong> cada incidente genera una revisión
+                detallada para identificar lecciones aprendidas y fortalecer nuestros
+                controles.
+              </li>
+            </ul>
+            <p class="mt-4">
+              <strong>Divulgación responsable:</strong> si descubrís una vulnerabilidad de
+              seguridad en nuestra plataforma, te pedimos que la reportes de manera
+              responsable a través de
+              <a href="mailto:seguridad@excleservices.com" class="text-primary hover:underline">
+                seguridad@excleservices.com
+              </a>.
+              Agradecemos la divulgación coordinada y nos comprometemos a responder en un
+              plazo máximo de 48 horas. No tomaremos acciones legales contra investigadores
+              de seguridad que actúen de buena fe siguiendo prácticas de divulgación
+              responsable.
+            </p>
+          </div>
+        </app-card>
+
+        <!-- Contact -->
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow bg-gray-50 border-gray-200">
+          <h2 class="text-xl font-semibold text-gray-900 mb-3">Contacto de Seguridad</h2>
+          <p class="text-gray-600 leading-relaxed">
+            Para reportar vulnerabilidades de seguridad o consultar sobre nuestras prácticas
+            de protección:
+          </p>
+          <div class="mt-4 space-y-2 text-gray-600">
+            <p>
+              📧
+              <a href="mailto:seguridad@excleservices.com" class="text-primary hover:underline">
+                seguridad@excleservices.com
+              </a>
+            </p>
+            <p>
+              🔐 Clave PGP:
+              <code class="text-xs bg-gray-200 px-2 py-1 rounded">
+                A4F3 9B2C 8D1E 7F6A 5B4C 3D2E 1F0A 9B8C
+              </code>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12 text-gray-400 text-sm">
+        © 2026 ExCle. ExCleServices es una plataforma de ExCle.
+      </div>
+    </div>
+  </div>
+</main>

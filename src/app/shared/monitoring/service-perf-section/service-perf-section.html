@@ -1,0 +1,18 @@
+@if (loading()) {
+  <div class="flex items-center justify-center py-12">
+    <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-300"></div>
+  </div>
+} @else {
+  <app-service-perf-grid
+    [services]="servicesWithPerf()"
+    (serviceSelected)="onServiceSelected($event)"
+  />
+}
+
+@if (selectedService(); as svc) {
+  <app-service-history-panel
+    [serviceId]="svc.id"
+    [serviceName]="svc.name"
+    (closed)="selectedService.set(null)"
+  />
+}

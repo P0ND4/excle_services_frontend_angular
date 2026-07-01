@@ -1,0 +1,56 @@
+<aside class="lg:sticky lg:top-6 h-fit rounded-2xl border border-gray-100 bg-white shadow-md overflow-hidden">
+  <!-- Header -->
+  <div class="px-5 py-5 border-b border-gray-100">
+    <p class="text-xs font-semibold tracking-widest text-gray-400 uppercase">
+      Documentación de API
+    </p>
+    <h2 class="text-xl font-bold text-gray-900 mt-1">ExCleServices Microservicios · ExCle</h2>
+  </div>
+
+  <!-- Nav -->
+  <nav class="p-3 space-y-0.5">
+    <!-- Servicios -->
+    <div class="px-3 pt-4 pb-1 text-xs font-semibold tracking-widest text-gray-400 uppercase">
+      Servicios
+    </div>
+    @for (item of serviceLinks; track item.href) {
+      <a
+        [routerLink]="item.href"
+        class="block px-3 py-2.5 rounded-lg text-sm transition-all duration-150"
+        [class.bg-primary/10]="isActive(item.href)"
+        [class.text-primary]="isActive(item.href)"
+        [class.font-semibold]="isActive(item.href)"
+        [class.text-gray-600]="!isActive(item.href)"
+        [class.hover:bg-gray-50]="!isActive(item.href)"
+        [class.hover:text-gray-900]="!isActive(item.href)"
+      >
+        {{ item.name }}
+      </a>
+    }
+
+    <!-- General -->
+    <div class="px-3 pt-4 pb-1 text-xs font-semibold tracking-widest text-gray-400 uppercase">
+      General
+    </div>
+    @for (item of generalLinks; track item.href) {
+      <a
+        [routerLink]="item.href"
+        class="block px-3 py-2.5 rounded-lg text-sm transition-all duration-150"
+        [class.bg-primary/10]="isActive(item.href)"
+        [class.text-primary]="isActive(item.href)"
+        [class.font-semibold]="isActive(item.href)"
+        [class.text-gray-600]="!isActive(item.href)"
+        [class.hover:bg-gray-50]="!isActive(item.href)"
+        [class.hover:text-gray-900]="!isActive(item.href)"
+      >
+        {{ item.name }}
+      </a>
+    }
+  </nav>
+
+  <!-- Base URL -->
+  <div class="m-3 p-4 rounded-xl bg-gray-900 text-white border border-gray-700">
+    <p class="text-xs uppercase tracking-wide text-gray-400 font-medium">URL Base</p>
+    <p class="font-mono text-xs mt-2 text-gray-100 break-all">{{ gatewayUrl }}</p>
+  </div>
+</aside>

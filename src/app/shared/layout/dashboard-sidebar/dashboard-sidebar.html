@@ -1,0 +1,162 @@
+<aside
+  class="fixed top-0 left-0 h-screen bg-white/95 backdrop-blur border-r border-slate-200/70 z-40 transition-all duration-300 ease-in-out shadow-lg lg:sticky lg:top-0"
+  [class.w-72]="!collapsed()"
+  [class.w-16]="collapsed()"
+>
+  <div class="flex flex-col h-full">
+    <!-- Header -->
+    <div
+      class="h-16 flex items-center border-b border-slate-200/70"
+      [class.px-5]="!collapsed()"
+      [class.justify-between]="!collapsed()"
+      [class.justify-center]="collapsed()"
+    >
+      @if (!collapsed()) {
+        <a routerLink="/dashboard" class="flex items-center space-x-3">
+          <div class="w-9 h-9 bg-gradient-to-br from-primary to-indigo-600 rounded-xl flex items-center justify-center shadow-sm">
+            <span class="text-white font-bold text-sm">Q</span>
+          </div>
+          <div>
+            <span class="font-bold text-slate-900 block leading-none">ExCleServices</span>
+            <span class="text-[11px] text-slate-500">Dashboard</span>
+          </div>
+        </a>
+        <button (click)="collapsed.set(true)" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" title="Colapsar menú">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
+          </svg>
+        </button>
+      } @else {
+        <button (click)="collapsed.set(false)" class="w-8 h-8 bg-gradient-to-br from-primary to-indigo-600 rounded-lg flex items-center justify-center shadow-sm hover:opacity-90 transition-opacity" title="Expandir menú">
+          <span class="text-white font-bold text-sm">Q</span>
+        </button>
+      }
+    </div>
+
+    <!-- Nav -->
+    <nav class="flex-1 py-4 overflow-y-auto">
+      <ul class="space-y-1.5 px-2">
+        @for (item of navItems; track item.href) {
+          <li>
+            <button
+              (click)="handleNavClick(item)"
+              class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl transition-all"
+              [class.bg-primary/10]="isActive(item.href) && !isLocked(item)"
+              [class.text-primary]="isActive(item.href) && !isLocked(item)"
+              [class.shadow-sm]="isActive(item.href) && !isLocked(item)"
+              [class.text-slate-400]="isLocked(item)"
+              [class.text-slate-700]="!isActive(item.href) && !isLocked(item)"
+              [class.hover\:bg-slate-100]="!isLocked(item)"
+              [class.hover\:bg-slate-50]="isLocked(item)"
+              [class.cursor-help]="isLocked(item)"
+              [class.justify-center]="collapsed()"
+              [title]="collapsed() ? (isLocked(item) ? item.label + ' (requiere verificación)' : item.label) : (isLocked(item) ? item.label + ' — requiere verificación de email' : '')"
+            >
+              @switch (item.icon) {
+                @case ('home') {
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                  </svg>
+                }
+                @case ('key') {
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                  </svg>
+                }
+                @case ('plug') {
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                  </svg>
+                }
+                @case ('history') {
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                }
+                @case ('credit-card') {
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                  </svg>
+                }
+                @case ('dollar') {
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                }
+                @case ('user') {
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                  </svg>
+                }
+                @default {
+                  <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                }
+              }
+
+              @if (!collapsed()) {
+                <span class="font-semibold" [class.opacity-60]="isLocked(item)">{{ item.label }}</span>
+                @if (isLocked(item)) {
+                  <svg class="w-3.5 h-3.5 text-amber-500 shrink-0 ml-auto" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                  </svg>
+                }
+              }
+            </button>
+          </li>
+        }
+      </ul>
+
+      <div class="mt-6 pt-6 border-t border-slate-200/70 px-2">
+        <ul class="space-y-1">
+          @for (item of bottomNavItems; track item.href) {
+            <li>
+              <a
+                [routerLink]="item.href"
+                class="flex items-center space-x-3 px-3 py-2.5 rounded-xl transition-all"
+                [class.bg-primary/10]="isActive(item.href)"
+                [class.text-primary]="isActive(item.href)"
+                [class.shadow-sm]="isActive(item.href)"
+                [class.text-slate-700]="!isActive(item.href)"
+                [class.hover:bg-slate-100]="!isActive(item.href)"
+                [class.justify-center]="collapsed()"
+                [title]="collapsed() ? item.label : ''"
+              >
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                @if (!collapsed()) {
+                  <span class="font-semibold">{{ item.label }}</span>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Footer: user info + logout -->
+    <div class="border-t border-slate-200/70 p-4" [class.px-2]="collapsed()">
+      @if (!collapsed() && user()) {
+        <div class="mb-4 px-2">
+          <p class="text-sm font-semibold text-slate-900 truncate">{{ userName }}</p>
+          <p class="text-xs text-slate-500 truncate">{{ user()?.email }}</p>
+        </div>
+      }
+      <button
+        (click)="handleLogout()"
+        class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-700 hover:bg-red-50 hover:text-red-600 transition-colors"
+        [class.justify-center]="collapsed()"
+        [title]="collapsed() ? 'Cerrar sesión' : ''"
+      >
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+        @if (!collapsed()) {
+          <span class="font-semibold">Cerrar sesión</span>
+        }
+      </button>
+    </div>
+  </div>
+</aside>

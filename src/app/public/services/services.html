@@ -1,0 +1,230 @@
+<main class="min-h-screen bg-gray-50">
+  <!-- Hero Section -->
+  <section class="pt-20 pb-16 bg-white border-b border-gray-100">
+    <div class="container mx-auto px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+          APIs listas para producción
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+          Servicios <span class="text-primary">ExCleServices</span>
+        </h1>
+        <p class="text-xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
+          <strong>ExCleServices</strong> es la plataforma de APIs de <strong>ExCle</strong> (IAM, email, SMS, chatbot).
+          Las soluciones corporativas CYCLOPS y Biopago se gestionan directamente con ExCle.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            routerLink="/register"
+            class="px-8 py-3.5 bg-primary text-white rounded-xl hover:bg-primary-dark transition-all font-semibold text-base shadow-sm hover:shadow-md"
+          >
+            Comenzar gratis
+          </a>
+          <a
+            routerLink="/contact"
+            class="px-8 py-3.5 border border-gray-300 text-gray-700 bg-white rounded-xl hover:bg-gray-50 transition-colors font-semibold text-base"
+          >
+            Contactar ventas
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Active Services Grid -->
+  <section class="py-16">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">Disponibles ahora</h2>
+        <p class="text-gray-500 text-lg">Integrá en minutos con nuestra documentación y ejemplos listos para usar.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        @for (service of services; track service.id) {
+          <div class="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex flex-col">
+            <!-- Icon -->
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6 shrink-0" [class]="service.color">
+              @if (service.id === 'iam') {
+                <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              }
+              @if (service.id === 'email') {
+                <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              }
+              @if (service.id === 'sms') {
+                <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+              }
+              @if (service.id === 'chatbot') {
+                <svg class="w-7 h-7 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+              }
+            </div>
+
+            <!-- Content -->
+            <h2 class="text-xl font-bold text-gray-900 mb-3">{{ service.title }}</h2>
+            <p class="text-gray-500 leading-relaxed mb-6">{{ service.description }}</p>
+
+            <ul class="space-y-2.5 mb-8 flex-1">
+              @for (feature of service.features; track feature) {
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-primary mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  <span class="text-gray-600 text-sm">{{ feature }}</span>
+                </li>
+              }
+            </ul>
+
+            <!-- Footer -->
+            <div class="flex items-center justify-between pt-6 border-t border-gray-100">
+              <a
+                [routerLink]="service.link"
+                class="px-5 py-2.5 bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors font-medium text-sm inline-flex items-center gap-2"
+              >
+                Ver detalles
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a routerLink="/pricing" class="text-sm text-gray-400 hover:text-primary font-medium transition-colors">
+                Ver precios →
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Soluciones ExCle (CYCLOPS) -->
+  <section class="py-16 bg-white border-t border-gray-100">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-12 max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">Soluciones {{ company.parentName }}</h2>
+        <p class="text-gray-500 text-lg">
+          Suite CYCLOPS para biometría, banca, salud, gobierno y pagos electrónicos (Biopago).
+          Consultas comerciales vía <a [href]="company.website" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">ex-cle.com</a>.
+        </p>
+      </div>
+      <ul class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
+        @for (solution of cyclopsSolutions; track solution) {
+          <li class="p-3 rounded-lg border border-gray-200 bg-gray-50 text-sm font-medium text-gray-800 text-center">{{ solution }}</li>
+        }
+      </ul>
+      <div class="text-center mt-8">
+        <a [href]="company.contactUrl" target="_blank" rel="noopener noreferrer"
+          class="inline-flex px-6 py-3 border border-gray-300 text-gray-800 rounded-xl font-semibold hover:bg-gray-50 transition-colors">
+          Consultar soluciones corporativas
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap ExCleServices -->
+  <section class="py-16 bg-gray-50 border-t border-gray-100">
+    <div class="container mx-auto px-6">
+      <div class="text-center mb-12">
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-semibold mb-4">
+          Roadmap ExCleServices
+        </span>
+        <h2 class="text-3xl font-bold text-gray-900 mb-3">En desarrollo</h2>
+        <p class="text-gray-500 text-lg">Extensiones de la plataforma ExCleServices, no incluidas en consultoría CYCLOPS.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        @for (service of upcomingServices; track service.id) {
+          <div class="bg-gray-50 rounded-2xl border border-gray-200 border-dashed p-8 flex flex-col relative">
+            <span class="absolute top-5 right-5 px-2.5 py-1 bg-amber-100 text-amber-700 rounded-full text-[11px] font-semibold">
+              Roadmap
+            </span>
+
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6 shrink-0 opacity-80" [class]="service.color">
+              @if (service.id === 'monitoring') {
+                <svg class="w-7 h-7 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+              }
+              @if (service.id === 'pigeon' || service.id === 'pentesting') {
+                <svg class="w-7 h-7 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              }
+              @if (service.id === 'ai-instructions') {
+                <svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+              }
+            </div>
+
+            <h2 class="text-xl font-bold text-gray-700 mb-3">{{ service.title }}</h2>
+            <p class="text-gray-500 leading-relaxed mb-6">{{ service.description }}</p>
+
+            <ul class="space-y-2.5 flex-1 mb-8">
+              @for (feature of service.features; track feature) {
+                <li class="flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-gray-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  <span class="text-gray-500 text-sm">{{ feature }}</span>
+                </li>
+              }
+            </ul>
+
+            <div class="pt-6 border-t border-gray-200">
+              @if (service.link.startsWith('/services/')) {
+                <a [routerLink]="service.link" class="px-5 py-2.5 bg-primary/10 text-primary rounded-lg font-medium text-sm hover:bg-primary/20 transition-colors inline-block">
+                  Ver avance
+                </a>
+              } @else {
+                <button disabled class="px-5 py-2.5 bg-gray-200 text-gray-500 rounded-lg font-medium text-sm cursor-not-allowed">
+                  En desarrollo
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-16 bg-primary">
+    <div class="container mx-auto px-6">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-5">¿No encontrás lo que buscás?</h2>
+        <p class="text-white/85 text-lg mb-10 leading-relaxed">
+          Nuestro equipo puede desarrollar soluciones personalizadas para las necesidades específicas de tu negocio.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            routerLink="/contact"
+            class="px-8 py-3.5 bg-white text-primary rounded-xl font-semibold hover:bg-gray-100 transition-colors"
+          >
+            Solicitar cotización
+          </a>
+          <a
+            routerLink="/contact"
+            class="px-8 py-3.5 border border-white/50 text-white rounded-xl font-semibold hover:bg-white/10 transition-colors"
+          >
+            Agendar demo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

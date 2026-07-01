@@ -1,0 +1,13 @@
+@if (mounted()) {
+  <ngx-charts-area-chart
+    [results]="chartData()"
+    [scheme]="scheme"
+    [xAxis]="true"
+    [yAxis]="true"
+    [legend]="false"
+    [autoScale]="true"
+    [gradient]="true"
+    [animations]="false"
+    style="display:block;height:180px"
+  />
+}

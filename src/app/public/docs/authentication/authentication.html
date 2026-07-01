@@ -1,0 +1,72 @@
+<div class="space-y-6">
+
+  <!-- Header -->
+  <div class="rounded-2xl border border-gray-100 bg-white p-6 md:p-8 shadow-md">
+    <h1 class="text-2xl font-bold text-gray-900 mb-2">Autenticación</h1>
+    <p class="text-gray-500">
+      Todas las requests a la API requieren autenticación mediante API Key
+      o tokens OAuth según el endpoint.
+    </p>
+  </div>
+
+  <!-- API Key -->
+  <div class="rounded-xl border border-gray-100 bg-white p-6 md:p-8 shadow-md">
+    <h2 class="text-xl font-bold text-gray-900 mb-4">API Key</h2>
+    <p class="text-gray-600 mb-4">
+      La mayoría de los endpoints requieren una API Key en el header
+      <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono">Authorization</code>
+      con formato
+      <code class="bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono">Bearer TU_API_KEY</code>.
+    </p>
+    <div class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Ejemplo</div>
+    <pre class="bg-gray-900 text-green-400 p-4 rounded-lg overflow-x-auto text-sm"><code>curl -X POST "https://YOUR_BASE_URL/api/v1/microservice/services" \
+  -H "Authorization: Bearer TU_API_KEY" \
+  -H "Content-Type: application/json"</code></pre>
+  </div>
+
+  <!-- OAuth -->
+  <div class="rounded-xl border border-gray-100 bg-white p-6 md:p-8 shadow-md">
+    <h2 class="text-xl font-bold text-gray-900 mb-4">OAuth</h2>
+    <p class="text-gray-600 mb-4">
+      El gateway usa exclusivamente API Keys para autenticar requests. OAuth
+      es parte de lo que el microservicio de identity ofrece a los usuarios
+      finales de tu aplicación — permite que tus usuarios se autentiquen
+      con Google, Microsoft, GitHub o Apple a través del servicio de
+      identity.
+    </p>
+    <div class="bg-blue-50 border border-blue-100 rounded-lg p-4 text-sm text-blue-800">
+      <strong>Nota:</strong> Para endpoints del microservicio de identity
+      marcados como <span class="font-semibold">API Key + OAuth</span>, la API Key
+      autentica tu aplicación ante el gateway, mientras que el OAuth token
+      identifica al usuario final dentro del microservicio.
+    </div>
+  </div>
+
+  <!-- Obtener API Keys -->
+  <div class="rounded-xl border border-gray-100 bg-white p-6 md:p-8 shadow-md">
+    <h2 class="text-xl font-bold text-gray-900 mb-4">Obtener API Keys</h2>
+    <p class="text-gray-600 mb-4">
+      Las API Keys se gestionan desde el dashboard. Cada proyecto tiene sus
+      propias claves y puedes crear múltiples claves con diferentes
+      permisos.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a routerLink="/register"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white text-sm font-medium hover:bg-primary/90 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+        </svg>
+        Crear API Key
+      </a>
+      <a routerLink="/dashboard/api-keys"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-50 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        Ir al dashboard
+      </a>
+    </div>
+  </div>
+
+</div>

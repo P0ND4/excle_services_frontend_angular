@@ -1,0 +1,56 @@
+<div class="flex flex-col h-full">
+  <!-- Header -->
+  <div class="flex items-center justify-between mb-4">
+    <div class="flex items-center gap-2">
+      <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+      </svg>
+      <h3 class="text-sm font-semibold text-slate-700">Feed en Tiempo Real</h3>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="text-xs text-slate-400">{{ totalEvents() }} eventos totales</span>
+      <button
+        type="button"
+        (click)="toggleAutoScroll()"
+        class="px-2 py-1 rounded-md text-xs font-medium transition-colors"
+        [class.bg-amber-500]="autoScroll()"
+        [class.text-white]="autoScroll()"
+        [class.bg-slate-100]="!autoScroll()"
+        [class.text-slate-500]="!autoScroll()"
+      >
+        {{ autoScroll() ? 'Auto ▼' : 'Manual' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- Feed list -->
+  <div
+    #feedContainer
+    class="overflow-y-auto space-y-1 pr-1"
+    style="height: 380px"
+    (scroll)="onScroll($event)"
+  >
+    @if (aggregated().length === 0) {
+      <div class="flex flex-col items-center justify-center py-12 text-slate-400">
+        <svg class="w-8 h-8 mb-3 opacity-30" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
+        </svg>
+        <p class="text-sm">Esperando eventos...</p>
+      </div>
+    } @else {
+      @for (bucket of aggregated(); track bucket.second) {
+        <div class="flex items-center gap-3 px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 transition-colors">
+          <span class="text-[10px] font-mono text-slate-400 shrink-0 w-16">{{ bucket.second }}</span>
+          <div
+            class="h-2 rounded-full shrink-0 transition-all duration-300"
+            [class]="barColor(bucket.count)"
+            [style.width]="barWidth(bucket.count)"
+          ></div>
+          <span class="text-xs font-bold text-slate-700 shrink-0">{{ bucket.count }}</span>
+          <span class="text-[10px] text-slate-400 shrink-0">peticiones</span>
+          <span class="text-[10px] text-slate-500 ml-auto shrink-0">{{ formatAmount(bucket.totalAmount) }}</span>
+        </div>
+      }
+    }
+  </div>
+</div>

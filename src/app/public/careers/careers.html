@@ -1,0 +1,67 @@
+<main class="min-h-screen bg-gray-50 py-14">
+  <div class="container mx-auto px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4 tracking-tight">Carreras</h1>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+          Sumate a {{ company.parentName }} y construí soluciones que impactan en toda América Latina.
+        </p>
+      </div>
+
+      <div class="space-y-10">
+        <section class="text-gray-600 leading-relaxed">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">Nuestra cultura</h2>
+          <p class="text-lg">
+            En {{ company.parentName }} apostamos a un crecimiento sostenido con una estructura simple y ágil.
+            Trabajamos en biometría, servicios financieros digitales, automatización electoral y digitalización
+            documental, con colaboradores distribuidos en América Latina.
+          </p>
+          <p class="text-lg mt-4">
+            {{ company.productName }} es nuestra plataforma de APIs para desarrolladores; el resto de la
+            organización impulsa soluciones CYCLOPS y proyectos sectoriales de alto impacto.
+          </p>
+        </section>
+
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Beneficios</h2>
+          <ul class="list-disc pl-6 space-y-2 text-gray-600 leading-relaxed">
+            <li>Trabajo flexible con equipos en Venezuela y la región.</li>
+            <li>Proyectos en industrias críticas: banca, salud, gobierno, electoral y logística.</li>
+            <li>Capacitación y consultoría como parte de nuestra oferta de servicios.</li>
+            <li>Entorno de aprendizaje continuo en identidad digital y biometría.</li>
+            <li>Equipo diverso con presencia en múltiples países de LatAm.</li>
+          </ul>
+        </app-card>
+
+        <section>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">Posiciones abiertas</h2>
+          <div class="space-y-6">
+            @for (role of roles; track role.id) {
+              <app-card>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">{{ role.title }}</h3>
+                <div class="flex flex-wrap gap-4 text-sm text-gray-500 mb-4">
+                  <span>{{ role.location }}</span>
+                  <span>{{ role.type }}</span>
+                </div>
+                <p class="text-gray-600 leading-relaxed">{{ role.description }}</p>
+              </app-card>
+            }
+          </div>
+        </section>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+          <h2 class="text-xl font-semibold text-gray-900 mb-3">Cómo aplicar</h2>
+          <p class="text-gray-600 leading-relaxed">
+            Enviá tu CV a
+            <a [href]="'mailto:' + emails.talento" class="text-primary hover:underline">{{ emails.talento }}</a>
+            o completá el formulario en
+            <a [href]="company.contactUrl" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">ex-cle.com/contacto</a>.
+            Incluí el nombre de la posición en el asunto.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10 text-gray-400 text-sm">{{ copyright }}</div>
+    </div>
+  </div>
+</main>

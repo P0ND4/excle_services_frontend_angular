@@ -1,0 +1,29 @@
+<div class="flex flex-col gap-1">
+  @if (label()) {
+    <label class="text-sm font-medium text-gray-700">
+      {{ label() }}
+      @if (required()) {
+        <span class="text-red-500 ml-0.5">*</span>
+      }
+    </label>
+  }
+
+  <select
+    [value]="value()"
+    [disabled]="isDisabled()"
+    (change)="handleChange($event)"
+    (blur)="handleBlur()"
+    class="w-full px-3 py-2 border rounded-lg text-sm bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
+    [class.border-red-500]="error()"
+    [class.border-gray-300]="!error()"
+  >
+    <option value="" disabled>{{ placeholder() }}</option>
+    @for (opt of options(); track opt.value) {
+      <option [value]="opt.value" [selected]="opt.value === value()">{{ opt.label }}</option>
+    }
+  </select>
+
+  @if (error()) {
+    <p class="text-sm text-red-600">{{ error() }}</p>
+  }
+</div>

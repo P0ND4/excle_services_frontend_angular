@@ -1,0 +1,120 @@
+<main class="min-h-screen bg-gray-50 py-14">
+  <section class="container mx-auto px-6 pt-12 pb-20">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-5xl md:text-6xl font-bold text-gray-900 mb-6 tracking-tight">Precios transparentes</h1>
+      <p class="text-xl text-gray-600 mb-4 max-w-3xl mx-auto leading-relaxed">
+        Solo pagas por lo que usas. Sin cargos mensuales fijos, sin contratos a largo plazo.
+        <span class="font-semibold text-primary">Los primeros $50 de crédito son gratis.</span>
+      </p>
+      <p class="text-sm text-gray-500 max-w-2xl mx-auto mb-10">
+        Precios exclusivos de <strong>ExCleServices</strong>. No aplican a consultoría ni soluciones CYCLOPS de ExCle.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a routerLink="/register" class="px-8 py-4 bg-primary text-white rounded-xl font-bold hover:bg-primary-dark transition-colors">
+          Comenzar gratis
+        </a>
+        <a routerLink="/contact" class="px-8 py-4 border border-gray-300 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition-colors">
+          Contactar ventas
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="py-16 md:py-24">
+    <div class="container mx-auto px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+          Precios <span class="text-primary">por petición</span>
+        </h2>
+        <p class="text-xl text-gray-500 leading-relaxed">
+          Paga solo por lo que usas. Sin cargos mensuales fijos.
+          <span class="font-semibold">Los primeros $50 son gratis para que pruebes todos los servicios.</span>
+        </p>
+      </div>
+
+      <div class="max-w-5xl mx-auto">
+        <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-xl shadow-gray-900/5">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead>
+                <tr class="bg-gray-900">
+                  <th class="text-left py-5 px-8 text-sm font-semibold text-white uppercase tracking-wider">Servicio</th>
+                  <th class="text-left py-5 px-8 text-sm font-semibold text-white uppercase tracking-wider">Precio por petición</th>
+                  <th class="text-left py-5 px-8 text-sm font-semibold text-white uppercase tracking-wider">1,000 peticiones</th>
+                  <th class="text-left py-5 px-8 text-sm font-semibold text-white uppercase tracking-wider">10,000 peticiones</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of pricingData; track row.service; let i = $index) {
+                  <tr class="hover:bg-gray-50 transition-colors" [class.bg-white]="i % 2 === 0" [class.bg-gray-50/50]="i % 2 !== 0">
+                    <td class="py-6 px-8 border-t border-gray-100">
+                      <div class="font-semibold text-gray-900 text-lg">{{ row.service }}</div>
+                    </td>
+                    <td class="py-6 px-8 border-t border-gray-100">
+                      <div class="text-gray-600 text-base">{{ row.unitPrice }}</div>
+                    </td>
+                    <td class="py-6 px-8 border-t border-gray-100">
+                      <div class="font-bold text-primary text-2xl">{{ row.example1k }}</div>
+                    </td>
+                    <td class="py-6 px-8 border-t border-gray-100">
+                      <div class="font-bold text-primary text-2xl">{{ row.example10k }}</div>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-8 bg-gray-50 border-t border-gray-200">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div>
+                <h3 class="text-xl font-bold text-gray-900 mb-2">¿Necesitas control de gastos para tu empresa?</h3>
+                <p class="text-gray-600">Contáctanos para discutir opciones empresariales con límites de consumo personalizados.</p>
+              </div>
+              <a routerLink="/contact" class="px-8 py-3 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-colors whitespace-nowrap">
+                Solicitar opciones empresariales
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 text-center">
+          <p class="text-gray-600 font-semibold">Sin costo de setup • Facturación mensual • Dashboard de consumo en tiempo real</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 mt-16">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Preguntas frecuentes sobre precios</h2>
+      <div class="grid md:grid-cols-2 gap-8">
+        @for (faq of faqs; track faq.q) {
+          <div class="bg-white rounded-2xl border border-gray-200 p-6">
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">{{ faq.q }}</h3>
+            <p class="text-gray-600">{{ faq.a }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-6 mt-16 mb-16">
+    <div class="max-w-4xl mx-auto">
+      <div class="p-10 text-center bg-primary rounded-2xl">
+        <h2 class="text-3xl font-bold text-white mb-6">¿Listo para comenzar?</h2>
+        <p class="text-white/90 text-lg mb-8 max-w-2xl mx-auto">
+          Regístrate ahora y recibe $50 de crédito gratis para probar todos nuestros servicios sin compromiso.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a routerLink="/register" class="px-8 py-4 bg-white text-primary rounded-xl font-bold hover:bg-gray-100 transition-colors">
+            Crear cuenta gratis
+          </a>
+          <a routerLink="/contact" class="px-8 py-4 border border-white text-white rounded-xl font-bold hover:bg-white/10 transition-colors">
+            Hablar con ventas
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

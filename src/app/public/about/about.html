@@ -1,0 +1,126 @@
+<main class="min-h-screen bg-gray-50 py-14">
+  <div class="container mx-auto px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4 tracking-tight">Sobre Nosotros</h1>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">{{ company.tagline }}</p>
+      </div>
+
+      <div class="space-y-10">
+        <section>
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">Quiénes somos</h2>
+          <p class="text-gray-600 leading-relaxed text-lg">
+            <strong>{{ company.parentName }}</strong> es una empresa de tecnología con presencia en América Latina.
+            Apostamos a un crecimiento sostenido basado en una estructura empresarial simple y ágil.
+            Nos adaptamos a los requisitos de cada industria para reducir costos y acelerar tiempos.
+          </p>
+          <p class="text-gray-600 leading-relaxed text-lg mt-4">
+            {{ company.keyMessages[0] }}. {{ company.keyMessages[1] }}.
+            {{ company.keyMessages[2] }}.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">Nuestros negocios</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            @for (line of businessLines; track line.title) {
+              <app-card>
+                <h3 class="text-lg font-bold text-gray-900 mb-2">{{ line.title }}</h3>
+                <p class="text-gray-600 leading-relaxed">{{ line.description }}</p>
+              </app-card>
+            }
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">Servicios corporativos</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            @for (service of corporateServices; track service) {
+              <div class="p-5 rounded-xl border border-gray-200 bg-white text-center">
+                <p class="font-semibold text-gray-900">{{ service }}</p>
+              </div>
+            }
+          </div>
+          <p class="text-gray-600 mt-4 text-sm">
+            Consultoría, identidad web y digitalización documental de {{ company.parentName }}.
+            <a [href]="company.website" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">Más en ex-cle.com</a>
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">Industrias</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            @for (industry of industries; track industry.title) {
+              <div class="p-5 rounded-xl border border-gray-200 bg-white">
+                <h3 class="font-semibold text-gray-900 mb-1">{{ industry.title }}</h3>
+                <p class="text-gray-600 text-sm">{{ industry.description }}</p>
+              </div>
+            }
+          </div>
+        </section>
+
+        <section>
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">{{ company.productName }}</h2>
+          <p class="text-gray-600 leading-relaxed text-lg">
+            {{ company.productName }} es la plataforma de APIs de {{ company.parentName }} para desarrolladores
+            y empresas. Democratizamos el acceso a servicios de infraestructura digital de nivel empresarial:
+            IAM, mensajería transaccional, SMS y chatbot con un modelo de pago por consumo.
+          </p>
+          <p class="text-gray-600 leading-relaxed text-lg mt-4">
+            Imaginamos un ecosistema donde integrar autenticación, enviar correos, conectar chatbots
+            y gestionar identidades sea tan simple como consumir una API, respaldado por la experiencia
+            de {{ company.parentName }} en identidad, biometría y sectores críticos.
+          </p>
+        </section>
+
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Soluciones CYCLOPS</h2>
+          <p class="text-gray-600 leading-relaxed mb-4">
+            Además de {{ company.productName }}, {{ company.parentName }} ofrece la suite de soluciones CYCLOPS
+            para biometría, acceso, salud, identidad y más.
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-gray-700 text-sm">
+            @for (solution of cyclopsSolutions; track solution) {
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-primary shrink-0"></span>
+                {{ solution }}
+              </li>
+            }
+          </ul>
+          <p class="mt-4">
+            <a [href]="company.website" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium">
+              Conocé más en ex-cle.com →
+            </a>
+          </p>
+        </app-card>
+
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-6">Oficinas</h2>
+          <div class="space-y-6">
+            @for (office of offices; track office.country) {
+              <div>
+                <h3 class="font-semibold text-gray-900">{{ office.country }}</h3>
+                <p class="text-gray-600 mt-1">{{ office.address }}</p>
+                <p class="text-gray-600 mt-1">
+                  <a [href]="'tel:' + office.phone.replace(/\s/g, '')" class="text-primary hover:underline">{{ office.phone }}</a>
+                </p>
+              </div>
+            }
+          </div>
+        </app-card>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+          <h2 class="text-xl font-semibold text-gray-900 mb-3">Contacto</h2>
+          <p class="text-gray-600 leading-relaxed">
+            ¿Querés saber más? Usá nuestro
+            <a routerLink="/contact" class="text-primary hover:underline">formulario de contacto</a>
+            o escribinos a
+            <a [href]="'mailto:' + emails.hola" class="text-primary hover:underline">{{ emails.hola }}</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10 text-gray-400 text-sm">{{ copyright }}</div>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,128 @@
+<main class="min-h-screen bg-gray-50 py-14">
+  <div class="container mx-auto px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4 tracking-tight">
+          Protección de Datos Personales
+        </h1>
+        <p class="text-gray-500 text-lg">Última actualización: Junio 2026</p>
+        <p class="text-gray-600 text-sm mt-4 max-w-2xl mx-auto">
+          <strong>ExCle</strong> es el responsable corporativo de <strong>ExCleServices</strong>.
+          Sede en Caracas, {{ legal.country }}.
+        </p>
+      </div>
+
+      <div class="space-y-8">
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">1. Alcance y compromiso</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>
+              ExCle, operador de ExCleServices, cumple con la
+              {{ legal.dataProtectionLaw }} en el tratamiento de datos personales de usuarios,
+              clientes y visitantes de la plataforma.
+            </p>
+            <p>
+              Esta política complementa nuestra
+              <a routerLink="/privacy" class="text-primary hover:underline">Política de Privacidad</a>
+              y aplica a todas las operaciones de ExCleServices en territorio venezolano.
+            </p>
+          </div>
+        </app-card>
+
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">2. Principios del tratamiento</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>Tratamos los datos personales conforme a los principios de:</p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li><strong>Legalidad:</strong> solo con base legal válida y finalidades determinadas.</li>
+              <li><strong>Finalidad:</strong> recopilación para fines específicos y legítimos del servicio.</li>
+              <li><strong>Proporcionalidad:</strong> datos adecuados, pertinentes y no excesivos.</li>
+              <li><strong>Calidad:</strong> exactitud y actualización razonable de la información.</li>
+              <li><strong>Seguridad:</strong> medidas técnicas y organizativas para proteger los datos.</li>
+              <li><strong>Confidencialidad:</strong> acceso restringido al personal autorizado.</li>
+            </ul>
+          </div>
+        </app-card>
+
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">3. Derechos ARCO del titular</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>Como titular de datos personales, podés ejercer los siguientes derechos:</p>
+            <ul class="list-disc pl-6 space-y-3">
+              <li><strong>Acceso:</strong> conocer qué datos tratamos sobre vos y obtener copia.</li>
+              <li><strong>Rectificación:</strong> corregir datos inexactos o incompletos desde tu cuenta o por solicitud.</li>
+              <li><strong>Cancelación:</strong> solicitar la eliminación cuando ya no sean necesarios o retires el consentimiento.</li>
+              <li><strong>Oposición:</strong> oponerte al tratamiento para fines de marketing o cuando exista causa legítima.</li>
+            </ul>
+            <p>
+              Para ejercer estos derechos, escribinos a
+              <a [href]="'mailto:' + emails.privacidad" class="text-primary hover:underline">{{ emails.privacidad }}</a>
+              o al
+              <a [href]="'mailto:' + emails.dpo" class="text-primary hover:underline">{{ emails.dpo }}</a>.
+            </p>
+          </div>
+        </app-card>
+
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">4. Transferencias y almacenamiento</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>
+              ExCleServices puede utilizar infraestructura en la nube con servidores fuera de Venezuela.
+              En esos casos aplicamos cifrado, controles de acceso y acuerdos con proveedores que garanticen
+              un nivel de protección adecuado.
+            </p>
+          </div>
+        </app-card>
+
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">5. Responsable de protección de datos</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>
+              ExCle designó un punto de contacto para consultas sobre protección de datos de ExCleServices.
+            </p>
+            <p>
+              <strong>Contacto:</strong>
+              <a [href]="'mailto:' + emails.dpo" class="text-primary hover:underline">{{ emails.dpo }}</a>
+            </p>
+            <p class="text-sm text-gray-500">
+              {{ offices[0].address }}, {{ offices[0].country }}.
+              Tel: <a [href]="'tel:' + offices[0].phone.replace(/\s/g, '')" class="text-primary hover:underline">{{ offices[0].phone }}</a>
+            </p>
+          </div>
+        </app-card>
+
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">6. Plazos y reclamaciones</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>Respondemos solicitudes de ejercicio de derechos en un plazo razonable, generalmente dentro de 30 días hábiles.</p>
+            <p>
+              Si considerás que no atendimos adecuadamente tu solicitud, podés presentar una reclamación ante la
+              {{ legal.dataProtectionAuthority }}.
+            </p>
+            <p>
+              Las controversias derivadas del tratamiento de datos se someten a la jurisdicción de los
+              {{ legal.jurisdiction }}.
+            </p>
+          </div>
+        </app-card>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+          <h2 class="text-xl font-semibold text-gray-900 mb-3">Contacto</h2>
+          <p class="text-gray-600 leading-relaxed">
+            Para ejercer tus derechos o consultar sobre protección de datos:
+          </p>
+          <div class="mt-4 space-y-2 text-gray-600">
+            <p>
+              <a [href]="'mailto:' + emails.dpo" class="text-primary hover:underline">{{ emails.dpo }}</a>
+            </p>
+            <p>
+              <a routerLink="/contact" class="text-primary hover:underline">Formulario de contacto</a>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12 text-gray-400 text-sm">{{ copyright }}</div>
+    </div>
+  </div>
+</main>

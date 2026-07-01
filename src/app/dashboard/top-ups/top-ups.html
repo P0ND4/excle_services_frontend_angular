@@ -1,0 +1,175 @@
+<div class="space-y-6">
+  <div>
+    <h1 class="text-3xl font-bold text-slate-900">Recargas</h1>
+    <p class="text-slate-600 mt-2">Agrega créditos a tu cuenta para utilizar los servicios</p>
+  </div>
+
+  @if (authState.user()?.isExonerated) {
+    <div class="p-8 bg-amber-50/60 border border-amber-200 rounded-2xl">
+      <div class="flex flex-col items-center text-center gap-3">
+        <div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center">
+          <svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h2 class="text-xl font-bold text-amber-900">Tu cuenta está exonerada</h2>
+        <p class="text-amber-700 max-w-md">
+          El consumo de todos los microservicios es gratuito para tu cuenta. No necesitás recargar créditos.
+        </p>
+        <span class="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-bold bg-amber-200 text-amber-900 border border-amber-300">
+          Créditos disponibles · Exonerado
+        </span>
+      </div>
+    </div>
+  } @else {
+    <div class="grid lg:grid-cols-3 gap-6">
+      <!-- Recharge panel -->
+      <div class="lg:col-span-2">
+        <div class="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+          <h2 class="text-xl font-bold text-slate-900 mb-6">Realizar recarga</h2>
+
+          <!-- Preset amounts -->
+          <div class="mb-6">
+            <h3 class="text-lg font-semibold text-slate-900 mb-3">Selecciona un monto</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+              @for (amount of presetAmounts; track amount) {
+                <button
+                  (click)="selectPreset(amount)"
+                  [class]="selectedAmount === amount && !customAmount
+                    ? 'p-4 border rounded-lg text-center transition-colors border-primary bg-primary/5 text-primary'
+                    : 'p-4 border rounded-lg text-center transition-colors border-slate-300 hover:border-primary hover:bg-primary/5'"
+                >
+                  <div class="text-xl font-bold text-slate-900">{{ formatAmount(amount) }}</div>
+                  <div class="text-sm text-slate-500">USD</div>
+                </button>
+              }
+            </div>
+          </div>
+
+          <!-- Custom amount -->
+          <div class="mb-6">
+            <h3 class="text-lg font-semibold text-slate-900 mb-3">O ingresa un monto personalizado</h3>
+            <div class="relative">
+              <span class="absolute left-4 top-1/2 transform -translate-y-1/2 text-slate-500">$</span>
+              <input
+                type="number"
+                [min]="MIN_AMOUNT"
+                [max]="MAX_AMOUNT"
+                step="0.01"
+                [(ngModel)]="customAmount"
+                placeholder="Ej: 150.50"
+                class="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none"
+              />
+            </div>
+            <p class="text-sm text-slate-500 mt-2">
+              Monto mínimo: {{ formatAmount(MIN_AMOUNT) }} | Monto máximo: {{ formatAmount(MAX_AMOUNT) }}
+            </p>
+          </div>
+
+          <!-- Summary & pay button -->
+          <div class="border-t border-slate-200 pt-6">
+            <div class="flex justify-between items-center mb-4">
+              <span class="text-slate-600">Monto a recargar:</span>
+              <span class="text-2xl font-bold text-slate-900">
+                {{ formatAmount(customAmount ? +customAmount : selectedAmount) }}
+              </span>
+            </div>
+            <button
+              (click)="handleTopUp()"
+              [disabled]="loading()"
+              class="w-full py-3 bg-primary text-white rounded-xl font-semibold text-base hover:bg-primary/90 transition-colors disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            >
+              @if (loading()) {
+                <div class="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                Procesando...
+              } @else {
+                Recargar ahora
+              }
+            </button>
+            <p class="text-center text-sm text-slate-500 mt-3">
+              Al hacer clic en "Recargar ahora", se procesará el pago con tu método registrado
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="space-y-6">
+        <!-- Current balance -->
+        <div class="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+          <h3 class="text-lg font-semibold text-slate-900 mb-4">Saldo actual</h3>
+          <div class="text-center">
+            <div class="text-4xl font-bold text-slate-900 mb-2">
+              {{ formatAmount(authState.user()?.balance ?? 0) }}
+            </div>
+            <p class="text-slate-600">Créditos disponibles</p>
+          </div>
+        </div>
+
+        <!-- Transaction history -->
+        <div class="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+          <h3 class="text-lg font-semibold text-slate-900 mb-4">Historial reciente</h3>
+          @if (payments().length === 0) {
+            <div class="text-center py-4 text-slate-500">
+              <p class="text-sm">No hay transacciones aún</p>
+            </div>
+          } @else {
+            <div class="space-y-3">
+              @for (tx of payments(); track tx.id) {
+                <div class="flex justify-between items-center pb-3 border-b border-slate-100 last:border-0 last:pb-0">
+                  <div>
+                    <p class="font-semibold text-slate-900">{{ formatAmount(tx.amount) }}</p>
+                    <p class="text-xs text-slate-500">
+                      {{ formatDate(tx.createdAt) }} • Ref: {{ tx.ref || '#' + tx.id }}
+                    </p>
+                  </div>
+                  <span [class]="'px-2 py-1 text-xs font-medium rounded ' + statusClass(tx.statusId)">
+                    {{ statusLabel(tx.statusId) }}
+                  </span>
+                </div>
+              }
+            </div>
+          }
+          <div class="mt-4">
+            <a routerLink="/dashboard/billing"
+               class="w-full flex items-center justify-center px-4 py-2 border border-slate-300 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 transition-colors">
+              Ver historial completo
+            </a>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-sm">
+          <h3 class="text-lg font-semibold text-slate-900 mb-4">Información útil</h3>
+          <ul class="space-y-3">
+            <li class="flex items-start">
+              <div class="w-5 h-5 bg-blue-100 rounded-full flex items-center justify-center mr-2 mt-0.5 shrink-0">
+                <svg class="w-3 h-3 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <span class="text-sm text-slate-700">Los créditos no expiran</span>
+            </li>
+            <li class="flex items-start">
+              <div class="w-5 h-5 bg-green-100 rounded-full flex items-center justify-center mr-2 mt-0.5 shrink-0">
+                <svg class="w-3 h-3 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <span class="text-sm text-slate-700">Recibes 5% extra en recargas mayores a $200</span>
+            </li>
+            <li class="flex items-start">
+              <div class="w-5 h-5 bg-purple-100 rounded-full flex items-center justify-center mr-2 mt-0.5 shrink-0">
+                <svg class="w-3 h-3 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <span class="text-sm text-slate-700">Facturas disponibles en la sección de facturación</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,101 @@
+@if (loading()) {
+  <div class="flex gap-4 overflow-x-auto pb-2">
+    @for (i of [1,2,3]; track i) {
+      <div class="bg-white border border-slate-200 rounded-xl p-4 animate-pulse shrink-0" style="width:380px">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-slate-100"></div>
+          <div class="flex-1 space-y-2">
+            <div class="h-4 bg-slate-100 rounded w-3/4"></div>
+            <div class="h-3 bg-slate-100 rounded w-1/2"></div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+} @else if (error()) {
+  <div class="bg-white border border-slate-200 rounded-xl p-6 text-center">
+    <p class="text-sm text-slate-500">{{ error() }}</p>
+    <button (click)="loading.set(true)" class="mt-3 text-xs text-primary hover:underline">Reintentar</button>
+  </div>
+} @else if (services().length === 0) {
+  <div class="bg-white border border-slate-200 rounded-xl p-6 text-center">
+    <p class="text-sm text-slate-500">No hay microservicios registrados</p>
+  </div>
+} @else {
+  <div class="flex gap-3 overflow-x-auto pb-2 -mx-1 px-1">
+    @for (svc of services(); track svc.id) {
+      <div
+        class="bg-white border border-slate-200 rounded-xl p-4 hover:border-slate-300 hover:shadow-sm transition-all cursor-pointer shrink-0"
+        style="width:380px"
+        (click)="selectedServiceId.set(svc.id)"
+      >
+        <!-- Header row -->
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center bg-slate-50 border border-slate-200">
+            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-sm font-semibold text-slate-800 truncate">{{ svc.name }}</span>
+              @if (isLive(svc)) {
+                <span class="relative flex h-2 w-2 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                </span>
+              }
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border" [class]="getTypeColors(svc.typeName).badge">
+                <span class="w-1.5 h-1.5 rounded-full" [class]="getTypeColors(svc.typeName).dot"></span>
+                {{ svc.typeName }}
+              </span>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-slate-400">
+              <span>Precio: {{ formatMoney(svc.price) }}</span>
+              <span>·</span>
+              <span>Hoy: {{ svc.todayConsumptions }} consumos</span>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="text-base font-bold text-slate-800">{{ formatMoney(svc.todayRevenue) }}</p>
+            <p class="text-[10px] text-slate-400">hoy</p>
+          </div>
+        </div>
+
+        <!-- Expanded metrics -->
+        <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-4 gap-4">
+          <div class="text-center">
+            <p class="text-base font-bold text-slate-700">{{ formatMoney(svc.todayRevenue) }}</p>
+            <p class="text-[10px] text-slate-400 uppercase tracking-wide">Ingresos Hoy</p>
+          </div>
+          <div class="text-center">
+            <p class="text-base font-bold text-slate-700">{{ formatMoney(svc.totalRevenue) }}</p>
+            <p class="text-[10px] text-slate-400 uppercase tracking-wide">Total</p>
+          </div>
+          <div class="text-center">
+            <p class="text-base font-bold text-slate-700">{{ formatNumber(svc.todayConsumptions) }}</p>
+            <p class="text-[10px] text-slate-400 uppercase tracking-wide">Hoy</p>
+          </div>
+          <div class="text-center">
+            <p class="text-base font-bold text-slate-700">{{ formatNumber(svc.totalConsumptions) }}</p>
+            <p class="text-[10px] text-slate-400 uppercase tracking-wide">Total</p>
+          </div>
+          <button
+            (click)="$event.stopPropagation(); selectedServiceId.set(svc.id)"
+            class="col-span-4 mt-2 text-xs text-cyan-600 hover:text-cyan-800 font-medium text-left"
+          >
+            Ver historial completo →
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+}
+
+@if (selectedServiceId(); as id) {
+  <app-service-history-panel
+    [serviceId]="id"
+    [serviceName]="selectedServiceName()"
+    (closed)="selectedServiceId.set(null)"
+  />
+}

@@ -1,0 +1,57 @@
+<main class="min-h-screen bg-gray-50 py-14">
+  <div class="container mx-auto px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold text-gray-900 mb-4 tracking-tight">Prensa</h1>
+        <p class="text-gray-500 text-lg max-w-2xl mx-auto">
+          Novedades de {{ company.parentName }} y {{ company.productName }} para medios.
+        </p>
+      </div>
+
+      <div class="space-y-10">
+        <section>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">Comunicados</h2>
+          <div class="space-y-6">
+            @for (release of releases; track release.id) {
+              <app-card>
+                <span class="text-sm text-gray-400 font-medium">{{ release.date }}</span>
+                <h3 class="text-xl font-bold text-gray-900 mt-1 mb-2">{{ release.title }}</h3>
+                <p class="text-gray-600 leading-relaxed">{{ release.summary }}</p>
+              </app-card>
+            }
+          </div>
+        </section>
+
+        <app-card>
+          <h2 class="text-2xl font-bold text-gray-900 mb-4">Kit de prensa</h2>
+          <div class="space-y-3 text-gray-600 leading-relaxed">
+            <p>
+              Recursos oficiales de {{ company.parentName }} para periodistas y medios de comunicación:
+            </p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Información corporativa sobre industrias y líneas de negocio.</li>
+              <li>Detalle de soluciones CYCLOPS y {{ company.productName }}.</li>
+              <li>Datos de contacto de la sede en Caracas, Venezuela.</li>
+            </ul>
+            <p>
+              Para solicitar material adicional, escribinos a
+              <a [href]="'mailto:' + emails.prensa" class="text-primary hover:underline">{{ emails.prensa }}</a>
+              o visitá <a [href]="company.website" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline">ex-cle.com</a>.
+            </p>
+          </div>
+        </app-card>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm">
+          <h2 class="text-xl font-semibold text-gray-900 mb-3">Contacto de prensa</h2>
+          <p class="text-gray-600 leading-relaxed">
+            Consultas de medios, entrevistas o información corporativa:
+            <a [href]="'mailto:' + emails.prensa" class="text-primary hover:underline">{{ emails.prensa }}</a>.
+            Respondemos en un plazo máximo de 24 horas hábiles.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10 text-gray-400 text-sm">{{ copyright }}</div>
+    </div>
+  </div>
+</main>

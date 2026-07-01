@@ -1,0 +1,39 @@
+<div class="space-y-10">
+  <!-- Page header -->
+  <div class="flex flex-col gap-3">
+    <div class="flex items-center gap-3 text-xs">
+      <span class="inline-flex items-center rounded-full bg-cyan-100 text-cyan-700 px-3 py-1 font-bold border border-cyan-200">
+        Tiempo Real
+      </span>
+      <span class="text-slate-500 uppercase tracking-[0.2em]">Monitoreo</span>
+    </div>
+    <h1 class="text-3xl font-bold text-slate-900">Monitoreo en Tiempo Real</h1>
+    <p class="text-slate-500">Métricas del gateway, rendimiento por microservicio y consumo en vivo</p>
+  </div>
+
+  <!-- Live dashboard -->
+  <app-consumption-dashboard />
+
+  <!-- Service performance -->
+  <div>
+    <div class="flex items-center gap-2 mb-4">
+      <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+      </svg>
+      <h2 class="text-base font-semibold text-slate-700">Rendimiento por Servicio</h2>
+      <span class="text-xs text-slate-400 ml-1">— RPS, latencia, tasa de error en tiempo real</span>
+    </div>
+    <app-service-perf-section />
+  </div>
+
+  <!-- Microservices -->
+  <div>
+    <div class="flex items-center gap-2 mb-4">
+      <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+      </svg>
+      <h2 class="text-base font-semibold text-slate-700">Microservicios Registrados</h2>
+    </div>
+    <app-microservice-panel />
+  </div>
+</div>

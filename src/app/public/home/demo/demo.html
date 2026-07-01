@@ -1,0 +1,51 @@
+<section class="py-16 md:py-24">
+  <div class="container mx-auto px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+            Cómo integrar <span class="text-primary">ExCleServices</span>
+          </h2>
+          <p class="text-xl text-gray-600 mb-8 leading-relaxed">
+            Flujo típico para conectar las APIs de ExCle en tu aplicación. El video es ilustrativo.
+          </p>
+
+          <div class="space-y-6">
+            @for (step of steps; track step.num) {
+              <div class="flex items-start space-x-4">
+                <div class="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+                  <span class="font-bold">{{ step.num }}</span>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-900 mb-1">{{ step.title }}</h4>
+                  <p class="text-gray-600">{{ step.description }}</p>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="rounded-2xl overflow-hidden border border-gray-200 shadow-2xl">
+            <div class="aspect-video bg-gray-900 relative">
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+                <p class="text-white/80 text-sm mb-4">Vista previa ilustrativa</p>
+                <a routerLink="/docs" class="px-5 py-2.5 bg-white text-primary rounded-lg font-semibold text-sm hover:bg-gray-100 transition-colors">
+                  Ver documentación
+                </a>
+              </div>
+            </div>
+            <div class="p-6 bg-white">
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Guía de integración</h3>
+              <p class="text-gray-600 text-sm">Consultá la documentación para ejemplos reales con IAM, Email, SMS y Chatbot.</p>
+            </div>
+          </div>
+
+          <p class="mt-4 text-center text-xs text-gray-400">
+            Los tiempos de integración varían según el caso de uso y la complejidad del proyecto.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

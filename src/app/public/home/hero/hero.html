@@ -1,0 +1,63 @@
+<section class="pt-24 pb-20 md:pt-36 md:pb-28">
+  <div class="container mx-auto px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 text-primary mb-8 animate-fade-in">
+        <span class="text-sm font-medium">{{ company.parentName }} — {{ company.tagline }}</span>
+      </div>
+
+      <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-8 leading-tight tracking-tight">
+        APIs de integración <span class="text-primary">potentes</span> y <span class="text-accent">escalables</span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-gray-500 mb-12 max-w-3xl mx-auto leading-relaxed">
+        {{ company.productName }}, la plataforma de APIs de {{ company.parentName }}.
+        Conecta IAM, correos, SMS y chatbot con la experiencia de una empresa líder en identidad digital en LatAm.
+        <span class="font-semibold text-gray-700">Paga solo por lo que uses.</span>
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-5 mb-20">
+        <a routerLink="/register" class="px-8 py-4 bg-primary text-white rounded-xl hover:bg-primary-dark transition-all duration-200 font-semibold text-lg w-full sm:w-auto text-center shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 hover:scale-[1.02] active:scale-[0.98]">
+          Comenzar gratis - $50 de crédito
+        </a>
+        <a routerLink="/docs" class="px-8 py-4 border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 hover:border-gray-300 transition-all duration-200 font-semibold text-lg w-full sm:w-auto text-center">
+          Ver documentación
+        </a>
+      </div>
+
+      <div class="relative rounded-2xl overflow-hidden border border-gray-100 shadow-2xl shadow-gray-900/5">
+        <div class="absolute inset-0 bg-gray-50"></div>
+        <div class="relative p-8 md:p-12">
+          <div class="flex items-center justify-between mb-8">
+            <div class="flex items-center space-x-3">
+              <div class="w-3 h-3 rounded-full bg-red-500"></div>
+              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+              <div class="w-3 h-3 rounded-full bg-green-500"></div>
+            </div>
+            <div class="text-sm text-gray-500 font-mono">dashboard.excleservices.com</div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-200">
+              <div class="text-lg font-semibold text-gray-900 mb-1">IAM</div>
+              <div class="text-gray-500 text-sm">Autenticación segura</div>
+              <div class="mt-4 text-3xl font-bold text-primary">99.9%</div>
+              <div class="text-gray-500 text-sm">uptime</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-200">
+              <div class="text-lg font-semibold text-gray-900 mb-1">Email</div>
+              <div class="text-gray-500 text-sm">Envío masivo</div>
+              <div class="mt-4 text-3xl font-bold text-accent">10M+</div>
+              <div class="text-gray-500 text-sm">envíos/mes</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow duration-200">
+              <div class="text-lg font-semibold text-gray-900 mb-1">SMS</div>
+              <div class="text-gray-500 text-sm">Mensajes globales</div>
+              <div class="mt-4 text-3xl font-bold text-primary">150+</div>
+              <div class="text-gray-500 text-sm">países</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

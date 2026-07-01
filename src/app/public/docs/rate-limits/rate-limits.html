@@ -1,0 +1,54 @@
+<div class="space-y-6">
+
+  <!-- Header -->
+  <div class="rounded-2xl border border-gray-100 bg-white p-6 md:p-8 shadow-md">
+    <h1 class="text-2xl font-bold text-gray-900 mb-2">Rate Limits</h1>
+    <p class="text-gray-500">
+      Límites de requests por minuto para cada servicio. Exceder estos
+      límites devuelve un error 429.
+    </p>
+  </div>
+
+  <!-- Identity -->
+  <div class="rounded-xl border border-gray-100 bg-white p-6 md:p-8 shadow-md">
+    <h2 class="text-lg font-bold text-gray-900 mb-4">Identity</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      @for (row of identityLimits; track row.service) {
+        <div class="p-5 rounded-xl border border-gray-100 bg-gray-50/50">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-gray-900">{{ row.service }}</span>
+            <span class="text-3xl font-bold text-primary">{{ row.limit }}</span>
+          </div>
+          <p class="text-sm text-gray-500 mt-1">requests/minuto</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Mailer -->
+  <div class="rounded-xl border border-gray-100 bg-white p-6 md:p-8 shadow-md">
+    <h2 class="text-lg font-bold text-gray-900 mb-4">Mailer</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      @for (row of mailerLimits; track row.service) {
+        <div class="p-5 rounded-xl border border-gray-100 bg-gray-50/50">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-gray-900">{{ row.service }}</span>
+            <span class="text-3xl font-bold text-primary">{{ row.limit }}</span>
+          </div>
+          <p class="text-sm text-gray-500 mt-1">requests/minuto</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- Need more? -->
+  <div class="rounded-xl border border-yellow-100 bg-yellow-50 p-6 md:p-8">
+    <h3 class="font-semibold text-gray-900 mb-2">¿Necesitas más?</h3>
+    <p class="text-sm text-gray-600">
+      Los límites estándar cubren la mayoría de los casos de uso. Si tu
+      aplicación requiere límites superiores, contacta a soporte para
+      discutir opciones de plan.
+    </p>
+  </div>
+
+</div>

@@ -1,0 +1,54 @@
+<div class="bg-slate-900 rounded-2xl px-5 py-3 flex items-center gap-6 flex-wrap text-white/70 shadow-lg border border-white/5">
+  <!-- Connection status -->
+  <div class="flex items-center gap-2 shrink-0">
+    <span
+      class="w-2 h-2 rounded-full"
+      [class.bg-emerald-400]="connectionState() === 'connected'"
+      [class.animate-pulse]="connectionState() === 'connected'"
+      [class.bg-amber-400]="connectionState() === 'connecting'"
+      [class.bg-red-400]="connectionState() === 'disconnected'"
+    ></span>
+    <span class="text-xs font-semibold" [class]="stateColor()">{{ stateLabel() }}</span>
+    <span class="text-[10px] text-white/40 ml-1">{{ eventCount() }} eventos</span>
+  </div>
+
+  <div class="h-4 w-px bg-white/10 shrink-0"></div>
+
+  <!-- CPU -->
+  <div class="flex items-center gap-2 shrink-0">
+    <span class="text-[11px] text-cyan-400 font-mono">CPU</span>
+    <div class="w-16 h-1.5 bg-white/10 rounded-full overflow-hidden">
+      <div
+        class="h-full rounded-full transition-all duration-500"
+        [class]="cpuColor()"
+        [style.width]="cpuWidth()"
+      ></div>
+    </div>
+    <span class="text-xs font-mono text-white/80">{{ (gateway()?.cpuPercent ?? 0).toFixed(1) }}%</span>
+  </div>
+
+  <!-- RAM -->
+  <div class="flex items-center gap-2 shrink-0">
+    <span class="text-[11px] text-violet-400 font-mono">RAM</span>
+    <span class="text-xs font-mono text-white/80">{{ (gateway()?.workingSetMb ?? 0).toFixed(0) }} MB</span>
+    <span class="text-[10px] text-white/30">GC {{ (gateway()?.gcMemoryMb ?? 0).toFixed(0) }} MB</span>
+  </div>
+
+  <!-- Threads -->
+  <div class="flex items-center gap-2 shrink-0">
+    <span class="text-[11px] text-amber-400 font-mono">Threads</span>
+    <span class="text-xs font-mono text-white/80">{{ gateway()?.threadCount ?? 0 }}</span>
+  </div>
+
+  <!-- RPS -->
+  <div class="flex items-center gap-2 shrink-0">
+    <span class="text-[11px] text-white/50 uppercase tracking-wide">RPS</span>
+    <span class="text-xs font-mono font-bold text-cyan-300">{{ (gateway()?.totalRps ?? 0).toFixed(1) }}</span>
+  </div>
+
+  <!-- Uptime -->
+  <div class="flex items-center gap-2 ml-auto shrink-0">
+    <span class="text-[11px] text-white/40">Uptime</span>
+    <span class="text-xs font-mono text-white/60">{{ formatUptime(gateway()?.uptimeSeconds ?? 0) }}</span>
+  </div>
+</div>

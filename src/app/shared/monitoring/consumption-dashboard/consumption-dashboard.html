@@ -1,0 +1,91 @@
+@if (hub.loading() && !hub.metrics()) {
+  <div class="flex items-center justify-center min-h-96">
+    <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-500/80"></div>
+  </div>
+} @else {
+  <div class="space-y-6">
+    <!-- Realtime indicator -->
+    <app-realtime-indicator
+      [state]="hub.connectionState()"
+      [eventCount]="hub.events().length"
+    />
+
+    <!-- Gateway health bar -->
+    <app-gateway-health-bar
+      [gateway]="hub.gatewayMetrics()"
+      [connectionState]="hub.connectionState()"
+      [eventCount]="hub.events().length"
+    />
+
+    <!-- Metric cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <app-metric-card
+        label="Balance Total"
+        [value]="hub.metrics()?.totalBalance ?? 0"
+        iconBg="bg-cyan-50"
+        [isCurrency]="true"
+      />
+      <app-metric-card
+        label="Usuarios Activos"
+        [value]="hub.metrics()?.activeUsers ?? 0"
+        iconBg="bg-violet-50"
+      />
+      <app-metric-card
+        label="Consumo Hoy"
+        [value]="hub.metrics()?.todayConsumption ?? 0"
+        iconBg="bg-amber-50"
+        [isCurrency]="true"
+      />
+      <app-metric-card
+        label="Consumo Mes"
+        [value]="hub.metrics()?.monthConsumption ?? 0"
+        iconBg="bg-emerald-50"
+        [isCurrency]="true"
+      />
+      <app-metric-card
+        label="Eventos/s"
+        [value]="hub.metrics()?.eventsPerSecond ?? 0"
+        iconBg="bg-rose-50"
+        [isDecimal]="true"
+      />
+      <app-metric-card
+        label="Servicios Activos"
+        [value]="hub.metrics()?.totalActiveServices ?? 0"
+        iconBg="bg-slate-100"
+      />
+    </div>
+
+    <!-- RPS chart + Top services -->
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div class="lg:col-span-3 p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <app-rps-chart
+          [data]="hub.rpsHistory()"
+          [totalRps]="hub.gatewayMetrics()?.totalRps ?? 0"
+        />
+      </div>
+      <div class="lg:col-span-2 p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <app-top-consumers-chart [services]="hub.topServices()" />
+      </div>
+    </div>
+
+    <!-- Feed + Active users -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <app-consumption-feed
+          [aggregated]="hub.aggregatedFeed()"
+          [totalEvents]="hub.events().length"
+        />
+      </div>
+      <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+        <app-active-users-list
+          [users]="hub.topUsers()"
+          (openPanel)="showAllUsers.set(true)"
+        />
+      </div>
+    </div>
+  </div>
+}
+
+@if (showAllUsers()) {
+  <app-all-users-panel (closed)="showAllUsers.set(false)" />
+}

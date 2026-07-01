@@ -1,0 +1,36 @@
+<div class="bg-white border border-slate-200 rounded-2xl p-5 hover:shadow-md hover:shadow-slate-900/10 transition-all">
+  <!-- Header -->
+  <div class="flex items-start justify-between mb-4">
+    <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-slate-500">{{ label() }}</p>
+    <div class="p-2.5 rounded-xl border border-slate-200/50" [class]="iconBg()">
+      <ng-content select="[icon]" />
+    </div>
+  </div>
+
+  <!-- Value -->
+  <p class="text-2xl font-extrabold text-slate-900 tracking-tight tabular-nums">{{ displayValue() }}</p>
+
+  <!-- Sub value or trend -->
+  <div class="mt-3 flex items-center gap-2">
+    @if (trend(); as t) {
+      <span
+        class="inline-flex items-center gap-1 text-xs font-bold"
+        [class.text-emerald-600]="t.direction === 'up'"
+        [class.text-rose-500]="t.direction === 'down'"
+      >
+        <svg
+          class="w-3 h-3"
+          [class.rotate-180]="t.direction === 'down'"
+          fill="currentColor"
+          viewBox="0 0 12 12"
+        >
+          <path d="M6 2L10 7H2L6 2Z" />
+        </svg>
+        {{ trendAbs() }}%
+      </span>
+    }
+    @if (subValue()) {
+      <span class="text-xs text-slate-400">{{ subValue() }}</span>
+    }
+  </div>
+</div>
